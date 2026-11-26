@@ -1,0 +1,169 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IP Address Finder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080d14;
+    color: #00ff99;
+    font-family: Consolas, monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    background: #101a25;
+    border: 1px solid #00ff99;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 25px #00ff9933;
+}
+
+h1 {
+    text-align: center;
+    color: #00ff99;
+}
+
+.subtitle {
+    text-align: center;
+    color: #849baf;
+}
+
+.info {
+    background: #080f17;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border-left: 3px solid #00ff99;
+}
+
+.label {
+    color: #849baf;
+    font-size: 13px;
+}
+
+.value {
+    color: white;
+    font-size: 18px;
+    margin-top: 8px;
+    word-break: break-word;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #00ff99;
+    border: none;
+    border-radius: 8px;
+    color: #00150c;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #00cc77;
+}
+
+#status {
+    text-align: center;
+    color: #849baf;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>IP FINDER</h1>
+<p class="subtitle">NETWORK INFORMATION SYSTEM</p>
+
+<div class="info">
+<div class="label">PUBLIC IP ADDRESS</div>
+<div class="value" id="ip">Загрузка...</div>
+</div>
+
+<div class="info">
+<div class="label">COUNTRY</div>
+<div class="value" id="country">---</div>
+</div>
+
+<div class="info">
+<div class="label">CITY</div>
+<div class="value" id="city">---</div>
+</div>
+
+<div class="info">
+<div class="label">INTERNET PROVIDER</div>
+<div class="value" id="isp">---</div>
+</div>
+
+<div class="info">
+<div class="label">TIME ZONE</div>
+<div class="value" id="timezone">---</div>
+</div>
+
+<button onclick="getIP()">ОБНОВИТЬ ИНФОРМАЦИЮ</button>
+
+<p id="status">Ожидание подключения...</p>
+
+</div>
+
+<script>
+async function getIP() {
+    document.getElementById("status").textContent =
+        "Получение информации...";
+
+    try {
+        const response = await fetch("https://ipwho.is/");
+        const data = await response.json();
+
+        if (!data.success) {
+            throw new Error("Ошибка получения IP");
+        }
+
+        document.getElementById("ip").textContent =
+            data.ip || "Неизвестно";
+
+        document.getElementById("country").textContent =
+            data.country || "Неизвестно";
+
+        document.getElementById("city").textContent =
+            data.city || "Неизвестно";
+
+        document.getElementById("isp").textContent =
+            data.connection?.isp || "Неизвестно";
+
+        document.getElementById("timezone").textContent =
+            data.timezone?.id || "Неизвестно";
+
+        document.getElementById("status").textContent =
+            "✓ Информация успешно получена";
+
+    } catch (error) {
+        document.getElementById("status").textContent =
+            "Ошибка! Проверь подключение к интернету.";
+    }
+}
+
+getIP();
+</script>
+
+</body>
+</html>
