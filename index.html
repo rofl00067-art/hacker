@@ -1,0 +1,209 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #070b18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #10182b;
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    color: #00e5ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(135deg,#101b40,#102c52,#07101e);
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #00e5ff;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #c5d7ef;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: #00cfff;
+    color: #07101e;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+h2 {
+    text-align: center;
+    color: #00e5ff;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #111c32;
+    padding: 30px;
+    border: 1px solid #183b59;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #00e5ff;
+}
+
+.card h3 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b6c8df;
+    line-height: 1.6;
+}
+
+.about {
+    text-align: center;
+    background: #0d172a;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #10182b;
+    color: #8faac5;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TECH WORLD</div>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#tech">Технологии</a>
+        <a href="#about">О нас</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>МИР БУДУЩЕГО</h1>
+    <p>Открой удивительный мир современных технологий!</p>
+    <a href="#tech" class="btn">Исследовать</a>
+</div>
+
+<section id="tech">
+    <h2>ТЕХНОЛОГИИ</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🤖 Искусственный интеллект</h3>
+            <p>ИИ помогает людям создавать программы,
+            анализировать информацию и решать сложные задачи.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚀 Космические технологии</h3>
+            <p>Ракеты, спутники и космические станции
+            открывают новые возможности для человечества.</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Компьютеры</h3>
+            <p>Мощные компьютеры используются для
+            программирования, игр и научных исследований.</p>
+        </div>
+
+        <div class="card">
+            <h3>🦾 Робототехника</h3>
+            <p>Роботы помогают на заводах, в медицине,
+            исследованиях и повседневной жизни.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Интернет</h3>
+            <p>Интернет соединяет миллиарды устройств
+            и позволяет обмениваться информацией.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Энергетика будущего</h3>
+            <p>Солнечные панели, ветер и новые
+            технологии помогают получать энергию.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>О ТЕХНОЛОГИЯХ</h2>
+    <p>
+        Технологии меняют наш мир каждый день.
+        Они помогают учиться, работать, создавать
+        новые изобретения и исследовать Вселенную.
+        Возможно, именно ты создашь следующую
+        великую технологию!
+    </p>
+</section>
+
+<footer>
+    © 2026 TECHNOLOGY WORLD | Создано будущими программистами
+</footer>
+
+</body>
+</html>
